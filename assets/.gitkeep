@@ -1,0 +1,12 @@
+# Assets Directory
+
+Place your app icons and splash screens here:
+- icon.png (1024x1024)
+- splash.png (1242x2436)
+- adaptive-icon.png (1024x1024)
+- favicon.png (48x48)
+
+For the Matrix theme, use:
+- Black backgrounds (#000000)
+- Neon green accents (#00FF41)
+- Glowing effects
