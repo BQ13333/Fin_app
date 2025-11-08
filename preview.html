@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Matrix Finance - Preview</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Courier New', Courier, monospace;
+            background: #000000;
+            color: #00FF41;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 414px;
+            margin: 0 auto;
+            min-height: 100vh;
+            background: linear-gradient(180deg, #000000 0%, #001a00 50%, #000000 100%);
+            position: relative;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            padding: 40px 0;
+        }
+
+        h1 {
+            font-size: 28px;
+            letter-spacing: 3px;
+            text-shadow: 0 0 20px #00FF41;
+            margin-bottom: 10px;
+        }
+
+        .subtitle {
+            font-size: 10px;
+            color: #008F11;
+            letter-spacing: 1px;
+        }
+
+        .card {
+            background: rgba(0, 255, 65, 0.08);
+            border: 1px solid #00FF41;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+            box-shadow: 0 0 15px rgba(0, 255, 65, 0.3);
+        }
+
+        .card-highlight {
+            background: rgba(0, 255, 65, 0.15);
+        }
+
+        .portfolio-value {
+            text-align: center;
+            padding: 20px 0;
+        }
+
+        .value-label {
+            font-size: 10px;
+            color: #003B00;
+            margin-bottom: 8px;
+        }
+
+        .value-amount {
+            font-size: 36px;
+            text-shadow: 0 0 20px #00FF41;
+            margin-bottom: 12px;
+        }
+
+        .value-gain {
+            font-size: 20px;
+            color: #00FF41;
+        }
+
+        .section-title {
+            font-size: 18px;
+            margin: 24px 0 12px;
+            text-shadow: 0 0 10px #00FF41;
+        }
+
+        .indices-container {
+            display: flex;
+            overflow-x: auto;
+            gap: 12px;
+            padding-bottom: 12px;
+        }
+
+        .index-card {
+            min-width: 160px;
+            background: rgba(0, 255, 65, 0.08);
+            border: 1px solid #00FF41;
+            border-radius: 12px;
+            padding: 12px;
+        }
+
+        .index-name {
+            font-size: 10px;
+            color: #003B00;
+        }
+
+        .index-value {
+            font-size: 18px;
+            margin: 8px 0;
+            text-shadow: 0 0 10px #00FF41;
+        }
+
+        .index-change {
+            font-size: 10px;
+        }
+
+        .positive {
+            color: #00FF41;
+        }
+
+        .negative {
+            color: #FF0040;
+        }
+
+        .asset-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(0, 255, 65, 0.2);
+        }
+
+        .asset-symbol {
+            font-size: 16px;
+            text-shadow: 0 0 10px #00FF41;
+        }
+
+        .asset-name {
+            font-size: 10px;
+            color: #008F11;
+        }
+
+        .asset-price {
+            text-align: right;
+        }
+
+        .metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+            margin-top: 12px;
+        }
+
+        .metric {
+            text-align: center;
+        }
+
+        .metric-label {
+            font-size: 9px;
+            color: #003B00;
+            margin-bottom: 4px;
+        }
+
+        .metric-value {
+            font-size: 13px;
+            color: #008F11;
+        }
+
+        .tabs {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            max-width: 414px;
+            width: 100%;
+            background: #000000;
+            border-top: 1px solid #00FF41;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+        }
+
+        .tab {
+            text-align: center;
+            color: #003B00;
+            cursor: pointer;
+            font-size: 10px;
+            flex: 1;
+        }
+
+        .tab.active {
+            color: #00FF41;
+            text-shadow: 0 0 10px #00FF41;
+        }
+
+        .tab-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .grid-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.05;
+            pointer-events: none;
+            background-image:
+                repeating-linear-gradient(0deg, #00FF41 0px, #00FF41 1px, transparent 1px, transparent 50px),
+                repeating-linear-gradient(90deg, #00FF41 0px, #00FF41 1px, transparent 1px, transparent 50px);
+        }
+
+        @keyframes glow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.6; }
+        }
+
+        .glow {
+            animation: glow 2s infinite;
+        }
+    </style>
+</head>
+<body>
+    <div class="grid-bg"></div>
+
+    <div class="container">
+        <div class="header">
+            <h1 class="glow">MATRIX FINANCE</h1>
+            <div class="subtitle">NEURAL PORTFOLIO INTERFACE</div>
+        </div>
+
+        <div class="card card-highlight">
+            <div class="value-label">TOTAL PORTFOLIO VALUE</div>
+            <div class="portfolio-value">
+                <div class="value-amount glow">$142,580.50</div>
+                <div class="value-gain">+$18,420.30 (14.84%)</div>
+            </div>
+        </div>
+
+        <div class="section-title">[MARKET_INDICES]</div>
+        <div class="indices-container">
+            <div class="index-card">
+                <div class="index-name">S&P 500</div>
+                <div class="index-value glow">4,783.35</div>
+                <div class="index-change positive">+45.20 (0.95%)</div>
+            </div>
+            <div class="index-card">
+                <div class="index-name">NASDAQ</div>
+                <div class="index-value glow">15,043.97</div>
+                <div class="index-change positive">+123.45 (0.83%)</div>
+            </div>
+            <div class="index-card">
+                <div class="index-name">DOW</div>
+                <div class="index-value glow">37,440.34</div>
+                <div class="index-change negative">-28.50 (-0.08%)</div>
+            </div>
+            <div class="index-card">
+                <div class="index-name">VIX</div>
+                <div class="index-value glow">13.24</div>
+                <div class="index-change negative">-0.85 (-6.04%)</div>
+            </div>
+        </div>
+
+        <div class="section-title">[PORTFOLIO_HOLDINGS]</div>
+
+        <div class="card">
+            <div class="asset-row">
+                <div>
+                    <div class="asset-symbol glow">AAPL</div>
+                    <div class="asset-name">Apple Inc.</div>
+                </div>
+                <div class="asset-price">
+                    <div class="asset-symbol glow">$185.20</div>
+                    <div class="positive">+$2,955 (11.91%)</div>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">QUANTITY</div>
+                    <div class="metric-value">150</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">AVG PRICE</div>
+                    <div class="metric-value">$165.50</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">VALUE</div>
+                    <div class="metric-value glow">$27,780</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="asset-row">
+                <div>
+                    <div class="asset-symbol glow">TSLA</div>
+                    <div class="asset-name">Tesla Inc.</div>
+                </div>
+                <div class="asset-price">
+                    <div class="asset-symbol glow">$242.50</div>
+                    <div class="positive">+$2,600 (15.48%)</div>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">QUANTITY</div>
+                    <div class="metric-value">80</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">AVG PRICE</div>
+                    <div class="metric-value">$210.00</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">VALUE</div>
+                    <div class="metric-value glow">$19,400</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="asset-row">
+                <div>
+                    <div class="asset-symbol glow">NVDA</div>
+                    <div class="asset-name">NVIDIA Corp.</div>
+                </div>
+                <div class="asset-price">
+                    <div class="asset-symbol glow">$495.80</div>
+                    <div class="positive">+$7,580 (18.05%)</div>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">QUANTITY</div>
+                    <div class="metric-value">100</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">AVG PRICE</div>
+                    <div class="metric-value">$420.00</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">VALUE</div>
+                    <div class="metric-value glow">$49,580</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="asset-row">
+                <div>
+                    <div class="asset-symbol glow">MSFT</div>
+                    <div class="asset-name">Microsoft Corp.</div>
+                </div>
+                <div class="asset-price">
+                    <div class="asset-symbol glow">$380.50</div>
+                    <div class="positive">+$6,660 (17.08%)</div>
+                </div>
+            </div>
+            <div class="metrics-grid">
+                <div class="metric">
+                    <div class="metric-label">QUANTITY</div>
+                    <div class="metric-value">120</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">AVG PRICE</div>
+                    <div class="metric-value">$325.00</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-label">VALUE</div>
+                    <div class="metric-value glow">$45,660</div>
+                </div>
+            </div>
+        </div>
+
+        <div style="height: 80px;"></div>
+    </div>
+
+    <div class="tabs">
+        <div class="tab active">
+            <div class="tab-icon">⬢</div>
+            <div>DASHBOARD</div>
+        </div>
+        <div class="tab">
+            <div class="tab-icon">∑</div>
+            <div>QUANT</div>
+        </div>
+        <div class="tab">
+            <div class="tab-icon">⚡</div>
+            <div>ANALYSIS</div>
+        </div>
+        <div class="tab">
+            <div class="tab-icon">◈</div>
+            <div>NEWS</div>
+        </div>
+    </div>
+
+    <script>
+        // Simple tab switching
+        document.querySelectorAll('.tab').forEach(tab => {
+            tab.addEventListener('click', function() {
+                document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+                this.classList.add('active');
+            });
+        });
+    </script>
+</body>
+</html>
