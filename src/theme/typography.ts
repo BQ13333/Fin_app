@@ -1,10 +1,10 @@
-import { TextStyle } from 'react-native';
+import { TextStyle } from "react-native";
 
 export const fonts = {
   // Use monospace for matrix effect
   mono: {
-    regular: 'Courier',
-    bold: 'Courier-Bold',
+    regular: "Courier",
+    bold: "Courier-Bold",
   },
 };
 
@@ -14,14 +14,14 @@ export const typography: Record<string, TextStyle> = {
     fontSize: 32,
     lineHeight: 40,
     letterSpacing: 2,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   h2: {
     fontFamily: fonts.mono.bold,
     fontSize: 24,
     lineHeight: 32,
     letterSpacing: 1.5,
-    textTransform: 'uppercase',
+    textTransform: "uppercase",
   },
   h3: {
     fontFamily: fonts.mono.bold,

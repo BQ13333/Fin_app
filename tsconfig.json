@@ -15,11 +15,17 @@
     "isolatedModules": true,
     "baseUrl": ".",
     "paths": {
+      "@": ["./src"],
       "@/*": ["./src/*"],
+      "@components": ["./src/components"],
       "@components/*": ["./src/components/*"],
+      "@screens": ["./src/screens"],
       "@screens/*": ["./src/screens/*"],
+      "@theme": ["./src/theme"],
       "@theme/*": ["./src/theme/*"],
+      "@utils": ["./src/utils"],
       "@utils/*": ["./src/utils/*"],
+      "@types": ["./src/types"],
       "@types/*": ["./src/types/*"]
     }
   },

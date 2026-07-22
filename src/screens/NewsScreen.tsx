@@ -1,31 +1,40 @@
-import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet, TouchableOpacity } from 'react-native';
+import React, { useState } from "react";
+import { View, ScrollView, StyleSheet, TouchableOpacity } from "react-native";
 import {
   MatrixBackground,
   MatrixText,
   MatrixCard,
   MatrixButton,
-} from '@components';
-import { colors, spacing } from '@theme';
-import { mockNews } from '@utils/mockData';
-import { NewsItem } from '@types';
-import { formatDistanceToNow } from 'date-fns';
+} from "@components";
+import { colors, spacing } from "@theme";
+import { mockNews } from "@utils/mockData";
+import { NewsItem } from "@types";
+import { formatDistanceToNow } from "date-fns";
 
 export const NewsScreen: React.FC = () => {
-  const [selectedCategory, setSelectedCategory] = useState<string>('all');
+  const [selectedCategory, setSelectedCategory] = useState<string>("all");
 
-  const categories = ['all', 'macro', 'markets', 'crypto', 'policy', 'earnings'];
+  const categories = [
+    "all",
+    "macro",
+    "markets",
+    "crypto",
+    "policy",
+    "earnings",
+  ];
 
   const filteredNews =
-    selectedCategory === 'all'
+    selectedCategory === "all"
       ? mockNews
       : mockNews.filter((item) => item.category === selectedCategory);
 
-  const getSentimentColor = (sentiment: 'positive' | 'negative' | 'neutral') => {
+  const getSentimentColor = (
+    sentiment: "positive" | "negative" | "neutral",
+  ) => {
     switch (sentiment) {
-      case 'positive':
+      case "positive":
         return colors.chart.positive;
-      case 'negative':
+      case "negative":
         return colors.chart.negative;
       default:
         return colors.chart.neutral;
@@ -92,8 +101,8 @@ export const NewsScreen: React.FC = () => {
                         item.relevance > 80
                           ? colors.chart.positive
                           : item.relevance > 50
-                          ? colors.chart.neutral
-                          : colors.text.tertiary,
+                            ? colors.chart.neutral
+                            : colors.text.tertiary,
                     },
                   ]}
                 />
@@ -129,7 +138,7 @@ export const NewsScreen: React.FC = () => {
                 key={category}
                 title={category.toUpperCase()}
                 onPress={() => setSelectedCategory(category)}
-                variant={selectedCategory === category ? 'primary' : 'outline'}
+                variant={selectedCategory === category ? "primary" : "outline"}
                 size="small"
                 style={styles.categoryButton}
               />
@@ -140,7 +149,7 @@ export const NewsScreen: React.FC = () => {
         {/* Market Summary Card */}
         <MatrixCard style={styles.summaryCard} glow variant="highlight">
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} MARKET_SUMMARY
+            {">"} MARKET_SUMMARY
           </MatrixText>
           <View style={styles.summaryContent}>
             <View style={styles.summaryRow}>
@@ -173,7 +182,7 @@ export const NewsScreen: React.FC = () => {
         {/* News Feed */}
         <View style={styles.newsFeed}>
           <MatrixText variant="h3" glow style={styles.sectionTitle}>
-            {'>'} LATEST_UPDATES
+            {">"} LATEST_UPDATES
           </MatrixText>
           {filteredNews.map((item) => renderNewsCard(item))}
         </View>
@@ -181,7 +190,7 @@ export const NewsScreen: React.FC = () => {
         {/* Breaking News Ticker */}
         <MatrixCard style={styles.tickerCard} glow>
           <MatrixText variant="h4" glow style={styles.tickerTitle}>
-            {'>'} BREAKING_NEWS_TICKER
+            {">"} BREAKING_NEWS_TICKER
           </MatrixText>
           <ScrollView
             horizontal
@@ -209,7 +218,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingVertical: spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.xs,
   },
   categoryFilter: {
@@ -228,9 +237,9 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   summaryRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   newsFeed: {
     marginBottom: spacing.lg,
@@ -242,14 +251,14 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   newsHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     marginBottom: spacing.sm,
   },
   newsMeta: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.sm,
   },
   dot: {
@@ -276,22 +285,22 @@ const styles = StyleSheet.create({
     gap: spacing.sm,
     paddingTop: spacing.sm,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(0, 255, 65, 0.1)',
+    borderTopColor: "rgba(0, 255, 65, 0.1)",
   },
   relevanceContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.sm,
   },
   relevanceBar: {
     flex: 1,
     height: 4,
-    backgroundColor: 'rgba(0, 255, 65, 0.1)',
+    backgroundColor: "rgba(0, 255, 65, 0.1)",
     borderRadius: 2,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   relevanceFill: {
-    height: '100%',
+    height: "100%",
     borderRadius: 2,
   },
   tickerCard: {

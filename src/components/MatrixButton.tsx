@@ -1,19 +1,19 @@
-import React from 'react';
+import React from "react";
 import {
   TouchableOpacity,
   StyleSheet,
   ViewStyle,
   ActivityIndicator,
-} from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { MatrixText } from './MatrixText';
-import { colors, spacing, borderRadius } from '@theme';
+} from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { MatrixText } from "./MatrixText";
+import { colors, spacing, borderRadius } from "@theme";
 
 interface MatrixButtonProps {
   title: string;
   onPress: () => void;
-  variant?: 'primary' | 'secondary' | 'outline';
-  size?: 'small' | 'medium' | 'large';
+  variant?: "primary" | "secondary" | "outline";
+  size?: "small" | "medium" | "large";
   disabled?: boolean;
   loading?: boolean;
   style?: ViewStyle;
@@ -22,17 +22,17 @@ interface MatrixButtonProps {
 export const MatrixButton: React.FC<MatrixButtonProps> = ({
   title,
   onPress,
-  variant = 'primary',
-  size = 'medium',
+  variant = "primary",
+  size = "medium",
   disabled = false,
   loading = false,
   style,
 }) => {
   const getButtonHeight = () => {
     switch (size) {
-      case 'small':
+      case "small":
         return 36;
-      case 'large':
+      case "large":
         return 56;
       default:
         return 44;
@@ -41,16 +41,16 @@ export const MatrixButton: React.FC<MatrixButtonProps> = ({
 
   const getFontSize = () => {
     switch (size) {
-      case 'small':
+      case "small":
         return 12;
-      case 'large':
+      case "large":
         return 16;
       default:
         return 14;
     }
   };
 
-  if (variant === 'outline') {
+  if (variant === "outline") {
     return (
       <TouchableOpacity
         onPress={onPress}
@@ -94,7 +94,7 @@ export const MatrixButton: React.FC<MatrixButtonProps> = ({
     >
       <LinearGradient
         colors={
-          variant === 'primary'
+          variant === "primary"
             ? [colors.matrix.primary, colors.matrix.secondary]
             : [colors.matrix.tertiary, colors.matrix.dark]
         }
@@ -108,7 +108,7 @@ export const MatrixButton: React.FC<MatrixButtonProps> = ({
           <MatrixText
             variant="body"
             color={
-              variant === 'primary'
+              variant === "primary"
                 ? colors.background.primary
                 : colors.matrix.primary
             }
@@ -125,7 +125,7 @@ export const MatrixButton: React.FC<MatrixButtonProps> = ({
 const styles = StyleSheet.create({
   button: {
     borderRadius: borderRadius.md,
-    overflow: 'hidden',
+    overflow: "hidden",
     shadowColor: colors.effects.glow,
     shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.4,
@@ -135,20 +135,20 @@ const styles = StyleSheet.create({
   outlineButton: {
     borderWidth: 2,
     borderColor: colors.matrix.primary,
-    backgroundColor: 'transparent',
-    justifyContent: 'center',
-    alignItems: 'center',
+    backgroundColor: "transparent",
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: spacing.md,
   },
   gradient: {
     flex: 1,
-    justifyContent: 'center',
-    alignItems: 'center',
+    justifyContent: "center",
+    alignItems: "center",
     paddingHorizontal: spacing.md,
   },
   buttonText: {
-    fontWeight: 'bold',
-    textTransform: 'uppercase',
+    fontWeight: "bold",
+    textTransform: "uppercase",
     letterSpacing: 1,
   },
   disabled: {

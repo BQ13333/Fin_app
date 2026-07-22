@@ -1,9 +1,9 @@
-import React, { useEffect, useRef } from 'react';
-import { View, StyleSheet, Animated, Dimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import { colors } from '@theme';
+import React, { useEffect, useRef } from "react";
+import { View, StyleSheet, Animated, Dimensions } from "react-native";
+import { LinearGradient } from "expo-linear-gradient";
+import { colors } from "@theme";
 
-const { width, height } = Dimensions.get('window');
+const { width, height } = Dimensions.get("window");
 
 export const MatrixBackground: React.FC<{ children: React.ReactNode }> = ({
   children,
@@ -11,7 +11,7 @@ export const MatrixBackground: React.FC<{ children: React.ReactNode }> = ({
   const floatAnim = useRef(new Animated.Value(0)).current;
 
   useEffect(() => {
-    Animated.loop(
+    const animation = Animated.loop(
       Animated.sequence([
         Animated.timing(floatAnim, {
           toValue: 1,
@@ -23,9 +23,12 @@ export const MatrixBackground: React.FC<{ children: React.ReactNode }> = ({
           duration: 3000,
           useNativeDriver: true,
         }),
-      ])
-    ).start();
-  }, []);
+      ]),
+    );
+
+    animation.start();
+    return () => animation.stop();
+  }, [floatAnim]);
 
   const translateY = floatAnim.interpolate({
     inputRange: [0, 1],
@@ -35,17 +38,12 @@ export const MatrixBackground: React.FC<{ children: React.ReactNode }> = ({
   return (
     <View style={styles.container}>
       <LinearGradient
-        colors={['#000000', '#001a00', '#000000']}
+        colors={["#000000", "#001a00", "#000000"]}
         style={StyleSheet.absoluteFill}
       />
 
       {/* Floating matrix particles */}
-      <Animated.View
-        style={[
-          styles.particle,
-          { transform: [{ translateY }] },
-        ]}
-      >
+      <Animated.View style={[styles.particle, { transform: [{ translateY }] }]}>
         <View style={styles.particleDot} />
       </Animated.View>
 
@@ -55,7 +53,7 @@ export const MatrixBackground: React.FC<{ children: React.ReactNode }> = ({
           {
             left: width * 0.7,
             top: height * 0.3,
-            transform: [{ translateY: Animated.multiply(translateY, -1) }]
+            transform: [{ translateY: Animated.multiply(translateY, -1) }],
           },
         ]}
       >
@@ -105,19 +103,19 @@ const styles = StyleSheet.create({
     opacity: 0.1,
   },
   gridLine: {
-    position: 'absolute',
+    position: "absolute",
     backgroundColor: colors.matrix.primary,
   },
   horizontalLine: {
-    width: '100%',
+    width: "100%",
     height: 1,
   },
   verticalLine: {
-    height: '100%',
+    height: "100%",
     width: 1,
   },
   particle: {
-    position: 'absolute',
+    position: "absolute",
     left: width * 0.2,
     top: height * 0.6,
   },

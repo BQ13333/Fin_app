@@ -19,11 +19,13 @@ This will open Expo DevTools in your browser.
 ### 3. Run on Device
 
 **Option A: Physical Device**
+
 1. Install "Expo Go" app from App Store (iOS) or Google Play (Android)
 2. Scan the QR code from the terminal or DevTools
 3. The app will load on your device
 
 **Option B: Simulator/Emulator**
+
 - **iOS**: Press `i` (requires Xcode on macOS)
 - **Android**: Press `a` (requires Android Studio)
 - **Web**: Press `w` (opens in browser)
@@ -33,17 +35,20 @@ This will open Expo DevTools in your browser.
 The app has 4 main sections accessible via bottom tabs:
 
 ### ⬢ DASHBOARD
+
 - Your portfolio value and performance
 - Market indices (S&P 500, NASDAQ, etc.)
 - Individual stock holdings with metrics
 
 ### ∑ QUANT
+
 - Technical indicators (RSI, MACD, Moving Averages)
 - Bollinger Bands visualization
 - Trading signals with strength indicators
 - Volatility metrics (ATR)
 
 ### ⚡ ANALYSIS
+
 - Fundamental metrics (P/E, EPS, ROE, etc.)
 - Profitability analysis
 - Liquidity ratios
@@ -51,6 +56,7 @@ The app has 4 main sections accessible via bottom tabs:
 - Top gainers and losers
 
 ### ◈ NEWS
+
 - Categorized news feed (Macro, Markets, Crypto, Policy)
 - Sentiment analysis on articles
 - Relevance scoring
@@ -65,10 +71,10 @@ Edit `src/theme/colors.ts`:
 ```typescript
 export const colors = {
   matrix: {
-    primary: '#00FF41',    // Your primary color
-    secondary: '#008F11',  // Your secondary color
-  }
-}
+    primary: "#00FF41", // Your primary color
+    secondary: "#008F11", // Your secondary color
+  },
+};
 ```
 
 ### Add Real Data
@@ -83,12 +89,10 @@ Example API integration:
 
 ```typescript
 // src/services/marketData.ts
-import axios from 'axios';
+import axios from "axios";
 
 export const fetchStockPrice = async (symbol: string) => {
-  const response = await axios.get(
-    `https://api.example.com/stock/${symbol}`
-  );
+  const response = await axios.get(`https://api.example.com/stock/${symbol}`);
   return response.data;
 };
 ```
@@ -96,6 +100,7 @@ export const fetchStockPrice = async (symbol: string) => {
 ### Modify UI Components
 
 All custom components are in `src/components/`:
+
 - `MatrixText.tsx` - Styled text with glow effects
 - `MatrixCard.tsx` - Cards with borders and gradients
 - `MatrixButton.tsx` - Interactive buttons
@@ -106,22 +111,26 @@ All custom components are in `src/components/`:
 ## Troubleshooting
 
 ### TypeScript Errors
+
 ```bash
 npm run type-check
 ```
 
 ### Clear Cache
+
 ```bash
 expo start -c
 ```
 
 ### Module Resolution Issues
+
 ```bash
 rm -rf node_modules
 npm install
 ```
 
 ### iOS Build Issues
+
 ```bash
 cd ios && pod install && cd ..
 ```

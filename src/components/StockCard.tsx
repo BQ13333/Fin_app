@@ -1,10 +1,10 @@
-import React from 'react';
-import { View, StyleSheet, TouchableOpacity } from 'react-native';
-import { MatrixCard } from './MatrixCard';
-import { MatrixText } from './MatrixText';
-import { PriceDisplay } from './PriceDisplay';
-import { Stock } from '@types';
-import { spacing, colors } from '@theme';
+import React from "react";
+import { View, StyleSheet, TouchableOpacity } from "react-native";
+import { MatrixCard } from "./MatrixCard";
+import { MatrixText } from "./MatrixText";
+import { PriceDisplay } from "./PriceDisplay";
+import { Stock } from "@types";
+import { spacing, colors } from "@theme";
 
 interface StockCardProps {
   stock: Stock;
@@ -60,20 +60,20 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   header: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
     marginBottom: spacing.md,
   },
   symbolContainer: {
     gap: spacing.xs,
   },
   metrics: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: spacing.lg,
     paddingTop: spacing.md,
     borderTopWidth: 1,
-    borderTopColor: 'rgba(0, 255, 65, 0.2)',
+    borderTopColor: "rgba(0, 255, 65, 0.2)",
   },
   metric: {
     gap: spacing.xs,

@@ -30,7 +30,7 @@ export interface Portfolio {
 export interface TechnicalIndicator {
   name: string;
   value: number;
-  signal: 'buy' | 'sell' | 'neutral';
+  signal: "buy" | "sell" | "neutral";
   strength: number; // 0-100
 }
 
@@ -53,9 +53,9 @@ export interface NewsItem {
   source: string;
   url: string;
   publishedAt: string;
-  sentiment: 'positive' | 'negative' | 'neutral';
+  sentiment: "positive" | "negative" | "neutral";
   relevance: number;
-  category: 'macro' | 'markets' | 'crypto' | 'policy' | 'earnings';
+  category: "macro" | "markets" | "crypto" | "policy" | "earnings";
 }
 
 export interface MarketData {

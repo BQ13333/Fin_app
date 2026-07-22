@@ -1,25 +1,24 @@
-import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet, Dimensions } from 'react-native';
+import React, { useState } from "react";
+import { View, ScrollView, StyleSheet } from "react-native";
 import {
   MatrixBackground,
   MatrixText,
   MatrixCard,
   MatrixButton,
-} from '@components';
-import { colors, spacing } from '@theme';
-import { mockQuantData } from '@utils/mockData';
-
-const { width } = Dimensions.get('window');
+} from "@components";
+import { colors, spacing } from "@theme";
+import { mockQuantData } from "@utils/mockData";
 
 export const QuantScreen: React.FC = () => {
-  const [selectedSymbol, setSelectedSymbol] = useState('AAPL');
-  const { rsi, macd, sma, ema, bollingerBands, atr, volume, signals } = mockQuantData;
+  const [selectedSymbol, setSelectedSymbol] = useState("AAPL");
+  const { rsi, macd, sma, ema, bollingerBands, atr, volume, signals } =
+    mockQuantData;
 
-  const getSignalColor = (signal: 'buy' | 'sell' | 'neutral') => {
+  const getSignalColor = (signal: "buy" | "sell" | "neutral") => {
     switch (signal) {
-      case 'buy':
+      case "buy":
         return colors.chart.positive;
-      case 'sell':
+      case "sell":
         return colors.chart.negative;
       default:
         return colors.chart.neutral;
@@ -38,8 +37,8 @@ export const QuantScreen: React.FC = () => {
                 strength > 70
                   ? colors.chart.positive
                   : strength > 40
-                  ? colors.chart.neutral
-                  : colors.chart.negative,
+                    ? colors.chart.neutral
+                    : colors.chart.negative,
             },
           ]}
         />
@@ -63,12 +62,12 @@ export const QuantScreen: React.FC = () => {
         {/* Symbol Selector */}
         <View style={styles.symbolSelector}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {['AAPL', 'TSLA', 'NVDA', 'MSFT', 'AMD'].map((symbol) => (
+            {["AAPL", "TSLA", "NVDA", "MSFT", "AMD"].map((symbol) => (
               <MatrixButton
                 key={symbol}
                 title={symbol}
                 onPress={() => setSelectedSymbol(symbol)}
-                variant={selectedSymbol === symbol ? 'primary' : 'outline'}
+                variant={selectedSymbol === symbol ? "primary" : "outline"}
                 size="small"
                 style={styles.symbolButton}
               />
@@ -79,7 +78,7 @@ export const QuantScreen: React.FC = () => {
         {/* Trading Signals Overview */}
         <MatrixCard style={styles.card} glow variant="highlight">
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} TRADING_SIGNALS
+            {">"} TRADING_SIGNALS
           </MatrixText>
           {signals.map((signal, index) => (
             <View key={index} style={styles.signalRow}>
@@ -108,7 +107,7 @@ export const QuantScreen: React.FC = () => {
         {/* RSI Indicator */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} RSI_INDICATOR
+            {">"} RSI_INDICATOR
           </MatrixText>
           <View style={styles.indicatorValue}>
             <MatrixText variant="h1" glow style={styles.largeValue}>
@@ -120,12 +119,7 @@ export const QuantScreen: React.FC = () => {
                 <View style={[styles.zone, styles.neutralZone]} />
                 <View style={[styles.zone, styles.overboughtZone]} />
               </View>
-              <View
-                style={[
-                  styles.rsiMarker,
-                  { left: `${rsi}%` },
-                ]}
-              />
+              <View style={[styles.rsiMarker, { left: `${rsi}%` }]} />
             </View>
             <View style={styles.rsiLabels}>
               <MatrixText variant="caption" color={colors.chart.negative}>
@@ -144,7 +138,7 @@ export const QuantScreen: React.FC = () => {
         {/* MACD */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} MACD_INDICATOR
+            {">"} MACD_INDICATOR
           </MatrixText>
           <View style={styles.macdContainer}>
             <View style={styles.macdRow}>
@@ -169,7 +163,11 @@ export const QuantScreen: React.FC = () => {
               </MatrixText>
               <MatrixText
                 variant="h4"
-                color={macd.histogram >= 0 ? colors.chart.positive : colors.chart.negative}
+                color={
+                  macd.histogram >= 0
+                    ? colors.chart.positive
+                    : colors.chart.negative
+                }
               >
                 {macd.histogram.toFixed(2)}
               </MatrixText>
@@ -180,11 +178,15 @@ export const QuantScreen: React.FC = () => {
         {/* Moving Averages */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} MOVING_AVERAGES
+            {">"} MOVING_AVERAGES
           </MatrixText>
           <View style={styles.maContainer}>
             <View style={styles.maSection}>
-              <MatrixText variant="body" color={colors.text.secondary} style={styles.maLabel}>
+              <MatrixText
+                variant="body"
+                color={colors.text.secondary}
+                style={styles.maLabel}
+              >
                 SIMPLE (SMA)
               </MatrixText>
               {sma.map((item, index) => (
@@ -199,7 +201,11 @@ export const QuantScreen: React.FC = () => {
               ))}
             </View>
             <View style={styles.maSection}>
-              <MatrixText variant="body" color={colors.text.secondary} style={styles.maLabel}>
+              <MatrixText
+                variant="body"
+                color={colors.text.secondary}
+                style={styles.maLabel}
+              >
                 EXPONENTIAL (EMA)
               </MatrixText>
               {ema.map((item, index) => (
@@ -219,7 +225,7 @@ export const QuantScreen: React.FC = () => {
         {/* Bollinger Bands */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} BOLLINGER_BANDS
+            {">"} BOLLINGER_BANDS
           </MatrixText>
           <View style={styles.bbContainer}>
             <View style={styles.bbRow}>
@@ -252,7 +258,7 @@ export const QuantScreen: React.FC = () => {
         {/* Additional Metrics */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} VOLATILITY_&_VOLUME
+            {">"} VOLATILITY_&_VOLUME
           </MatrixText>
           <View style={styles.metricsGrid}>
             <View style={styles.metricItem}>
@@ -287,7 +293,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingVertical: spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.xs,
   },
   symbolSelector: {
@@ -303,53 +309,53 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   signalRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: spacing.sm,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 255, 65, 0.1)',
+    borderBottomColor: "rgba(0, 255, 65, 0.1)",
   },
   signalInfo: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.md,
     flex: 1,
   },
   signalLabel: {
-    fontWeight: 'bold',
+    fontWeight: "bold",
   },
   signalStrength: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
     gap: spacing.xs,
     width: 100,
   },
   strengthBar: {
-    width: '100%',
+    width: "100%",
     height: 6,
-    backgroundColor: 'rgba(0, 255, 65, 0.1)',
+    backgroundColor: "rgba(0, 255, 65, 0.1)",
     borderRadius: 3,
-    overflow: 'hidden',
+    overflow: "hidden",
   },
   strengthFill: {
-    height: '100%',
+    height: "100%",
     borderRadius: 3,
   },
   indicatorValue: {
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.lg,
   },
   largeValue: {
     fontSize: 48,
   },
   rsiBar: {
-    width: '100%',
+    width: "100%",
     height: 40,
-    position: 'relative',
+    position: "relative",
   },
   rsiZones: {
-    flexDirection: 'row',
-    height: '100%',
+    flexDirection: "row",
+    height: "100%",
   },
   zone: {
     flex: 1,
@@ -365,10 +371,10 @@ const styles = StyleSheet.create({
     backgroundColor: colors.chart.positive,
   },
   rsiMarker: {
-    position: 'absolute',
+    position: "absolute",
     top: 0,
     width: 4,
-    height: '100%',
+    height: "100%",
     backgroundColor: colors.matrix.primary,
     shadowColor: colors.effects.glow,
     shadowOffset: { width: 0, height: 0 },
@@ -376,20 +382,20 @@ const styles = StyleSheet.create({
     shadowRadius: 10,
   },
   rsiLabels: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    width: '100%',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    width: "100%",
   },
   macdContainer: {
     gap: spacing.md,
   },
   macdRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   maContainer: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: spacing.lg,
   },
   maSection: {
@@ -400,28 +406,28 @@ const styles = StyleSheet.create({
     marginBottom: spacing.xs,
   },
   maRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   bbContainer: {
     gap: spacing.md,
   },
   bbRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
   },
   metricsGrid: {
-    flexDirection: 'row',
+    flexDirection: "row",
     gap: spacing.lg,
   },
   metricItem: {
     flex: 1,
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.sm,
     padding: spacing.md,
-    backgroundColor: 'rgba(0, 255, 65, 0.05)',
+    backgroundColor: "rgba(0, 255, 65, 0.05)",
     borderRadius: spacing.sm,
   },
   footer: {

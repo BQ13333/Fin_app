@@ -1,3 +1,3 @@
-import { AnalysisScreen } from '@screens';
+import { AnalysisScreen } from "@screens";
 
 export default AnalysisScreen;

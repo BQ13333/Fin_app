@@ -1,3 +1,3 @@
-import { NewsScreen } from '@screens';
+import { NewsScreen } from "@screens";
 
 export default NewsScreen;

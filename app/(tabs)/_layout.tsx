@@ -1,7 +1,6 @@
-import { Tabs } from 'expo-router';
-import { View, StyleSheet } from 'react-native';
-import { MatrixText } from '@components';
-import { colors, spacing } from '@theme';
+import { Tabs } from "expo-router";
+import { MatrixText } from "@components";
+import { colors } from "@theme";
 
 export default function TabLayout() {
   return (
@@ -20,8 +19,8 @@ export default function TabLayout() {
         tabBarInactiveTintColor: colors.text.muted,
         tabBarLabelStyle: {
           fontSize: 10,
-          fontFamily: 'Courier',
-          fontWeight: 'bold',
+          fontFamily: "Courier",
+          fontWeight: "bold",
           letterSpacing: 1,
         },
       }}
@@ -29,7 +28,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="index"
         options={{
-          title: 'DASHBOARD',
+          title: "DASHBOARD",
           tabBarIcon: ({ color }) => (
             <MatrixText variant="h4" color={color}>
               ⬢
@@ -40,7 +39,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="quant"
         options={{
-          title: 'QUANT',
+          title: "QUANT",
           tabBarIcon: ({ color }) => (
             <MatrixText variant="h4" color={color}>
               ∑
@@ -51,7 +50,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="analysis"
         options={{
-          title: 'ANALYSIS',
+          title: "ANALYSIS",
           tabBarIcon: ({ color }) => (
             <MatrixText variant="h4" color={color}>
               ⚡
@@ -62,7 +61,7 @@ export default function TabLayout() {
       <Tabs.Screen
         name="news"
         options={{
-          title: 'NEWS',
+          title: "NEWS",
           tabBarIcon: ({ color }) => (
             <MatrixText variant="h4" color={color}>
               ◈
@@ -73,9 +72,3 @@ export default function TabLayout() {
     </Tabs>
   );
 }
-
-const styles = StyleSheet.create({
-  icon: {
-    fontSize: 24,
-  },
-});

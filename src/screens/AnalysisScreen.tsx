@@ -1,20 +1,24 @@
-import React, { useState } from 'react';
-import { View, ScrollView, StyleSheet } from 'react-native';
+import React, { useState } from "react";
+import { View, ScrollView, StyleSheet } from "react-native";
 import {
   MatrixBackground,
   MatrixText,
   MatrixCard,
   MatrixButton,
-} from '@components';
-import { colors, spacing } from '@theme';
-import { mockFinancialMetrics, mockMarketData } from '@utils/mockData';
+} from "@components";
+import { colors, spacing } from "@theme";
+import { mockFinancialMetrics, mockMarketData } from "@utils/mockData";
 
 export const AnalysisScreen: React.FC = () => {
-  const [selectedSymbol, setSelectedSymbol] = useState('AAPL');
+  const [selectedSymbol, setSelectedSymbol] = useState("AAPL");
   const metrics = mockFinancialMetrics;
   const { topGainers, topLosers } = mockMarketData;
 
-  const renderMetricRow = (label: string, value: string | number, highlight = false) => (
+  const renderMetricRow = (
+    label: string,
+    value: string | number,
+    highlight = false,
+  ) => (
     <View style={styles.metricRow}>
       <MatrixText variant="caption" color={colors.text.tertiary}>
         {label}
@@ -45,12 +49,12 @@ export const AnalysisScreen: React.FC = () => {
         {/* Symbol Selector */}
         <View style={styles.symbolSelector}>
           <ScrollView horizontal showsHorizontalScrollIndicator={false}>
-            {['AAPL', 'TSLA', 'NVDA', 'MSFT', 'AMD'].map((symbol) => (
+            {["AAPL", "TSLA", "NVDA", "MSFT", "AMD"].map((symbol) => (
               <MatrixButton
                 key={symbol}
                 title={symbol}
                 onPress={() => setSelectedSymbol(symbol)}
-                variant={selectedSymbol === symbol ? 'primary' : 'outline'}
+                variant={selectedSymbol === symbol ? "primary" : "outline"}
                 size="small"
                 style={styles.symbolButton}
               />
@@ -61,39 +65,57 @@ export const AnalysisScreen: React.FC = () => {
         {/* Valuation Metrics */}
         <MatrixCard style={styles.card} glow variant="highlight">
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} VALUATION_METRICS
+            {">"} VALUATION_METRICS
           </MatrixText>
           <View style={styles.metricsContainer}>
-            {renderMetricRow('P/E RATIO', metrics.pe.toFixed(2), true)}
-            {renderMetricRow('EPS', `$${metrics.eps.toFixed(2)}`, true)}
-            {renderMetricRow('MARKET CAP', `$${(metrics.marketCap / 1000000000).toFixed(2)}B`)}
-            {renderMetricRow('DIVIDEND YIELD', `${metrics.dividendYield.toFixed(2)}%`)}
+            {renderMetricRow("P/E RATIO", metrics.pe.toFixed(2), true)}
+            {renderMetricRow("EPS", `$${metrics.eps.toFixed(2)}`, true)}
+            {renderMetricRow(
+              "MARKET CAP",
+              `$${(metrics.marketCap / 1000000000).toFixed(2)}B`,
+            )}
+            {renderMetricRow(
+              "DIVIDEND YIELD",
+              `${metrics.dividendYield.toFixed(2)}%`,
+            )}
           </View>
         </MatrixCard>
 
         {/* Profitability */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} PROFITABILITY
+            {">"} PROFITABILITY
           </MatrixText>
           <View style={styles.metricsContainer}>
-            {renderMetricRow('GROSS MARGIN', `${metrics.grossMargin.toFixed(2)}%`, true)}
-            {renderMetricRow('OPERATING MARGIN', `${metrics.operatingMargin.toFixed(2)}%`, true)}
-            {renderMetricRow('NET MARGIN', `${metrics.netMargin.toFixed(2)}%`, true)}
-            {renderMetricRow('ROE', `${metrics.roe.toFixed(2)}%`, true)}
-            {renderMetricRow('ROA', `${metrics.roa.toFixed(2)}%`)}
+            {renderMetricRow(
+              "GROSS MARGIN",
+              `${metrics.grossMargin.toFixed(2)}%`,
+              true,
+            )}
+            {renderMetricRow(
+              "OPERATING MARGIN",
+              `${metrics.operatingMargin.toFixed(2)}%`,
+              true,
+            )}
+            {renderMetricRow(
+              "NET MARGIN",
+              `${metrics.netMargin.toFixed(2)}%`,
+              true,
+            )}
+            {renderMetricRow("ROE", `${metrics.roe.toFixed(2)}%`, true)}
+            {renderMetricRow("ROA", `${metrics.roa.toFixed(2)}%`)}
           </View>
         </MatrixCard>
 
         {/* Liquidity & Solvency */}
         <MatrixCard style={styles.card} glow>
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} LIQUIDITY_&_SOLVENCY
+            {">"} LIQUIDITY_&_SOLVENCY
           </MatrixText>
           <View style={styles.metricsContainer}>
-            {renderMetricRow('CURRENT RATIO', metrics.currentRatio.toFixed(2))}
-            {renderMetricRow('QUICK RATIO', metrics.quickRatio.toFixed(2))}
-            {renderMetricRow('DEBT/EQUITY', metrics.debtToEquity.toFixed(2))}
+            {renderMetricRow("CURRENT RATIO", metrics.currentRatio.toFixed(2))}
+            {renderMetricRow("QUICK RATIO", metrics.quickRatio.toFixed(2))}
+            {renderMetricRow("DEBT/EQUITY", metrics.debtToEquity.toFixed(2))}
           </View>
         </MatrixCard>
 
@@ -106,7 +128,7 @@ export const AnalysisScreen: React.FC = () => {
           {/* Top Gainers */}
           <MatrixCard style={styles.card} glow>
             <MatrixText variant="h4" glow style={styles.cardSubtitle}>
-              {'>'} TOP_GAINERS
+              {">"} TOP_GAINERS
             </MatrixText>
             {topGainers.map((stock, index) => (
               <View key={index} style={styles.stockRow}>
@@ -133,7 +155,7 @@ export const AnalysisScreen: React.FC = () => {
           {/* Top Losers */}
           <MatrixCard style={styles.card} glow>
             <MatrixText variant="h4" glow style={styles.cardSubtitle}>
-              {'>'} TOP_LOSERS
+              {">"} TOP_LOSERS
             </MatrixText>
             {topLosers.map((stock, index) => (
               <View key={index} style={styles.stockRow}>
@@ -161,7 +183,7 @@ export const AnalysisScreen: React.FC = () => {
         {/* Screening Filters */}
         <MatrixCard style={styles.card} glow variant="highlight">
           <MatrixText variant="h3" glow style={styles.cardTitle}>
-            {'>'} SCREENING_FILTERS
+            {">"} SCREENING_FILTERS
           </MatrixText>
           <View style={styles.filtersContainer}>
             <MatrixText variant="caption" color={colors.text.secondary}>
@@ -169,22 +191,22 @@ export const AnalysisScreen: React.FC = () => {
             </MatrixText>
             <View style={styles.filterRow}>
               <MatrixText variant="body" color={colors.text.tertiary}>
-                • P/E Ratio {'<'} 30
+                • P/E Ratio {"<"} 30
               </MatrixText>
             </View>
             <View style={styles.filterRow}>
               <MatrixText variant="body" color={colors.text.tertiary}>
-                • Market Cap {'>'} $100B
+                • Market Cap {">"} $100B
               </MatrixText>
             </View>
             <View style={styles.filterRow}>
               <MatrixText variant="body" color={colors.text.tertiary}>
-                • ROE {'>'} 20%
+                • ROE {">"} 20%
               </MatrixText>
             </View>
             <View style={styles.filterRow}>
               <MatrixText variant="body" color={colors.text.tertiary}>
-                • Debt/Equity {'<'} 2.0
+                • Debt/Equity {"<"} 2.0
               </MatrixText>
             </View>
             <MatrixButton
@@ -209,7 +231,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingVertical: spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.xs,
   },
   symbolSelector: {
@@ -231,9 +253,9 @@ const styles = StyleSheet.create({
     gap: spacing.md,
   },
   metricRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: spacing.xs,
   },
   section: {
@@ -243,18 +265,18 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   stockRow: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'center',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
     paddingVertical: spacing.md,
     borderBottomWidth: 1,
-    borderBottomColor: 'rgba(0, 255, 65, 0.1)',
+    borderBottomColor: "rgba(0, 255, 65, 0.1)",
   },
   stockInfo: {
     gap: spacing.xs,
   },
   stockPrice: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
     gap: spacing.xs,
   },
   filtersContainer: {

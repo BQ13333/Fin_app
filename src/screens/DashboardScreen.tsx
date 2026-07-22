@@ -1,17 +1,10 @@
-import React from 'react';
-import { View, ScrollView, StyleSheet, Dimensions } from 'react-native';
-import { LinearGradient } from 'expo-linear-gradient';
-import {
-  MatrixBackground,
-  MatrixText,
-  MatrixCard,
-  PriceDisplay,
-  StockCard,
-} from '@components';
-import { colors, spacing } from '@theme';
-import { mockPortfolio, mockMarketData } from '@utils/mockData';
+import React from "react";
+import { View, ScrollView, StyleSheet, Dimensions } from "react-native";
+import { MatrixBackground, MatrixText, MatrixCard } from "@components";
+import { colors, spacing } from "@theme";
+import { mockPortfolio, mockMarketData } from "@utils/mockData";
 
-const { width } = Dimensions.get('window');
+const { width } = Dimensions.get("window");
 
 export const DashboardScreen: React.FC = () => {
   const { totalValue, totalGain, totalGainPercent, assets } = mockPortfolio;
@@ -37,18 +30,26 @@ export const DashboardScreen: React.FC = () => {
           </MatrixText>
           <View style={styles.portfolioValue}>
             <MatrixText variant="h1" glow style={styles.valueText}>
-              ${totalValue.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+              $
+              {totalValue.toLocaleString("en-US", { minimumFractionDigits: 2 })}
             </MatrixText>
             <View style={styles.gainContainer}>
               <MatrixText
                 variant="h4"
-                color={totalGain >= 0 ? colors.chart.positive : colors.chart.negative}
+                color={
+                  totalGain >= 0 ? colors.chart.positive : colors.chart.negative
+                }
               >
-                +${totalGain.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                +$
+                {totalGain.toLocaleString("en-US", {
+                  minimumFractionDigits: 2,
+                })}
               </MatrixText>
               <MatrixText
                 variant="body"
-                color={totalGain >= 0 ? colors.chart.positive : colors.chart.negative}
+                color={
+                  totalGain >= 0 ? colors.chart.positive : colors.chart.negative
+                }
               >
                 ({totalGainPercent.toFixed(2)}%)
               </MatrixText>
@@ -66,19 +67,26 @@ export const DashboardScreen: React.FC = () => {
             showsHorizontalScrollIndicator={false}
             style={styles.indicesScroll}
           >
-            {indices.map((index, i) => (
-              <MatrixCard key={i} style={styles.indexCard}>
+            {indices.map((index) => (
+              <MatrixCard key={index.name} style={styles.indexCard}>
                 <MatrixText variant="caption" color={colors.text.tertiary}>
                   {index.name}
                 </MatrixText>
                 <MatrixText variant="h4" glow style={styles.indexValue}>
-                  {index.value.toLocaleString('en-US', { minimumFractionDigits: 2 })}
+                  {index.value.toLocaleString("en-US", {
+                    minimumFractionDigits: 2,
+                  })}
                 </MatrixText>
                 <MatrixText
                   variant="caption"
-                  color={index.change >= 0 ? colors.chart.positive : colors.chart.negative}
+                  color={
+                    index.change >= 0
+                      ? colors.chart.positive
+                      : colors.chart.negative
+                  }
                 >
-                  {index.change >= 0 ? '+' : ''}{index.change.toFixed(2)} ({index.changePercent.toFixed(2)}%)
+                  {index.change >= 0 ? "+" : ""}
+                  {index.change.toFixed(2)} ({index.changePercent.toFixed(2)}%)
                 </MatrixText>
               </MatrixCard>
             ))}
@@ -90,7 +98,7 @@ export const DashboardScreen: React.FC = () => {
           <MatrixText variant="h3" glow style={styles.sectionTitle}>
             [PORTFOLIO_HOLDINGS]
           </MatrixText>
-          {assets.map((asset, index) => (
+          {assets.map((asset) => (
             <View key={asset.symbol}>
               <MatrixCard style={styles.assetCard} glow>
                 <View style={styles.assetHeader}>
@@ -108,9 +116,14 @@ export const DashboardScreen: React.FC = () => {
                     </MatrixText>
                     <MatrixText
                       variant="caption"
-                      color={asset.gain >= 0 ? colors.chart.positive : colors.chart.negative}
+                      color={
+                        asset.gain >= 0
+                          ? colors.chart.positive
+                          : colors.chart.negative
+                      }
                     >
-                      {asset.gain >= 0 ? '+' : ''}${asset.gain.toFixed(2)} ({asset.gainPercent.toFixed(2)}%)
+                      {asset.gain >= 0 ? "+" : ""}${asset.gain.toFixed(2)} (
+                      {asset.gainPercent.toFixed(2)}%)
                     </MatrixText>
                   </View>
                 </View>
@@ -161,7 +174,7 @@ const styles = StyleSheet.create({
   },
   header: {
     paddingVertical: spacing.xl,
-    alignItems: 'center',
+    alignItems: "center",
     gap: spacing.xs,
   },
   portfolioCard: {
@@ -175,8 +188,8 @@ const styles = StyleSheet.create({
     fontSize: 36,
   },
   gainContainer: {
-    flexDirection: 'row',
-    alignItems: 'center',
+    flexDirection: "row",
+    alignItems: "center",
     gap: spacing.md,
   },
   section: {
@@ -200,21 +213,21 @@ const styles = StyleSheet.create({
     marginBottom: spacing.md,
   },
   assetHeader: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
-    alignItems: 'flex-start',
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "flex-start",
   },
   assetPrice: {
-    alignItems: 'flex-end',
+    alignItems: "flex-end",
   },
   divider: {
     height: 1,
-    backgroundColor: 'rgba(0, 255, 65, 0.2)',
+    backgroundColor: "rgba(0, 255, 65, 0.2)",
     marginVertical: spacing.md,
   },
   assetMetrics: {
-    flexDirection: 'row',
-    justifyContent: 'space-between',
+    flexDirection: "row",
+    justifyContent: "space-between",
   },
   metric: {
     gap: spacing.xs,
